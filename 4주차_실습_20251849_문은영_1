@@ -1,0 +1,29 @@
+#!/bin/bash
+
+if [ $# -eq 0 ]
+then
+    name=`basename $0`
+    echo "Usage: $name searchfor [... searchfor]"
+    echo "(You didn't tell me what you want to search for.)"
+    exit 1
+fi
+
+search=""
+for arg in "$@"
+do
+    if [ -z "$search" ]
+    then
+        search="$arg"
+    else
+        search="$search|$arg"
+    fi
+done
+
+egrep -i "($search)" data | awk 'BEGIN { FS="|" }
+{
+    print "---->"
+    print "name : " $1
+    print "address : " $2
+    print "phone : " $3
+    print "<----"
+}'
